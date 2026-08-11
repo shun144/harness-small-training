@@ -5,18 +5,23 @@
 
 ## Current State
 
-- Latest commit: （未着手）
-- Test: 未実行
-- Lint / Typecheck: 未実行
+- Latest commit: （このセッションでコミット予定）
+- Test: 35 件 全通過
+- Lint / Typecheck: 通過（`npm run check`）
 
 ## Completed
 
-- [ ] （まだなし）
+- [x] プロジェクト初期化（package.json / tsconfig.json / biome.json / vitest.config.ts）
+- [x] domain 層（Task エンティティ、TaskId/TaskTitle/TaskDescription/TaskStatus、DomainError、TaskRepository interface）
+- [x] application 層（DTO、5 ユースケース、TaskNotFoundError）
+- [x] infrastructure 層（InMemoryTaskRepository、DI ファクトリ）
+- [x] presentation 層（Zod スキーマ、routes、presenters、errorHandler、app.ts、index.ts）
+- [x] 各層のテスト作成（domain / application / presentation）
+- [x] `npm run dev` での手動疎通確認（201/200/204/400/404 を確認）
 
 ## In Progress
 
-- [ ] プロジェクト初期化（未着手）
-  - 対象ファイル: -
+- [ ] なし
 
 ## Known Issues
 
@@ -24,14 +29,10 @@
 
 ## Next Steps
 
-1. CLAUDE.mdの技術スタックを参照し、npmで必要なパッケージをインストールする
-2. `package.json` / `tsconfig.json` / Biome 設定を作成し、`npm run check` を通せる状態にする
-3. `src/domain/` に `Task` エンティティと値オブジェクト（`TaskId` / `TaskTitle` / `TaskStatus`）を実装
-4. `src/domain/repositories/` に `TaskRepository` interface を定義
-5. `src/infrastructure/repositories/` にインメモリ実装を追加
-6. ユースケース（create / list / get / update / delete）を実装
+1. 必要であれば `docs/api-spec.md` に記載のないエッジケース（PATCH で空オブジェクトを送った場合の挙動など）のテスト追加を検討する
+2. CI 導入や Biome の `recommended` → `preset` 移行が今後の Biome バージョンアップで必要になる可能性がある
 
 ## Open Questions
 
-- 一覧の絞り込みを `TaskRepository` の引数で受けるか、専用メソッドを分けるか（`docs/architecture.md` は引数方式を指定）
-- `PATCH` で `status` のみ更新する頻度が高い場合、`PUT /tasks/:id/status` を切り出すか
+- （2026-08-11 実装時点でクローズ）一覧の絞り込みは `TaskRepository.findAll(filter?)` の引数方式を採用した
+- （2026-08-11 実装時点でクローズ）`PATCH /api/tasks/:id` のみを実装し、`status` 専用エンドポイントは切り出していない。更新頻度の実データが無いため
