@@ -18,6 +18,13 @@
 
 ---
 
+## 2026-08-11: TaskStatus の取りうる値を todo / in_progress / done にする
+- 決定: `TaskStatus.create()` が受理する値を `todo` `in_progress` `done` の 3 種に限定する
+- 理由: `api-spec.md` に値の一覧が明記されておらず、実装時にタスク管理の一般的な状態遷移として定義した
+- 却下案: 文字列を無制限に許容（絞り込みや遷移の意味が曖昧になる）
+- 影響: 状態を追加する場合は `task-status.ts` の `TASK_STATUS_VALUES` を変更する
+- 関連: `src/domain/value-objects/task-status.ts`
+
 ## 2026-08-11: リポジトリの戻り値を Promise にする
 
 - 決定: インメモリ実装でも全メソッドを async にする
